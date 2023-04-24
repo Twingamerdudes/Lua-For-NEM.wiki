@@ -174,34 +174,3 @@ Params: string message
 Notifys the user in game with you're message
 
 Usage: `Notify("This is a notification")`
-
-## Properties
-postion: float[]
-
-rotation: float[]
-
-scale: float[]
-
-corpus (requires object to have combatant base): int
-
-speed (requires object to have combatant base), first property must be one of these types:
-* acceleration
-* deceleration
-* max
-
-Example: `ChangeProperty(Player, {"max", 16}, "speed")`
-
-gravity: bool
-
-strength: int
-
-lethality: int
-
-fall damage: bool
-
-target: string
-
-state, first property must be one of the types below:
-* ragdoll
-* dead
-Example: `ChangeProperty(Player, {"ragdoll", true}, "state")`
