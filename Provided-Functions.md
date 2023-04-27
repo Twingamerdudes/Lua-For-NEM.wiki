@@ -171,6 +171,26 @@ Plays some music
 Usage: `PlayMusic("event:/Music/Cheshyre/AAHW")`
 ### Notify
 Params: string message
-Notifys the user in game with you're message
+Notify the user in-game with your message
 
 Usage: `Notify("This is a notification")`
+### Run After
+Params: float time, string functionName
+
+Runs a function after the specified amount of time (in seconds).
+
+Usage:
+```lua
+function test()
+    Notify("Hello World")
+end
+function Start()
+    RunAfter(2, "test")
+end
+```
+### SpawnWeapon
+Params: float[] pos, string category, string name.
+
+Spawns a weapon at the specified position.
+
+Usage: `SpawnWeapon({0, 0, 0}, "SMG", "TerrorNine")`
