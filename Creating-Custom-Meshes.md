@@ -12,6 +12,7 @@ Once you have put the mesh within the folder, you can now use the SpawnMesh func
 Example:
 ```lua
 SpawnMesh("test object", GetProperty(Player, "position"), "test", false, {255, 0, 0})
+```
 
 SpawnMesh takes in the gameObject name (what it will be called inside of unity), the position, the path to the mesh (path auto starts in the models folder), whether it has collisions (you do not have to do this if you don't need color within your mesh), and the RGB color value.
 
