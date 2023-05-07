@@ -71,13 +71,13 @@ Usage: `if GetKeyUp("Semicolon") then`
 
 Return type: bool
 ### Write To File
-Params: string name, string contents, string path(optional, defaults to persistentPath)
+Params: string name, string contents, string path(optional, defaults to the persistent path)
 
 Writes a file at a specified path
 
 Usage: `WriteToFile("test.txt", "test")`
 ### Read File
-Params: string path
+Params: string name, string path (optional, defaults to the persistent path)
 
 Reads a file
 
@@ -85,20 +85,20 @@ Usage: `local file = ReadFile("test.txt")`
 
 Return type: string
 ### Create Menu UI
-Params: string heading, string subheading, string[] Button Names
+Params: string heading, string subheading, string[] Button Names, string ids(optional defaults to null, if null, then ids are equal to the order of the buttons. Used within callbacks)
 
 Creates a UI with buttons
 
-Usage: `CreateMenuUI("Test", "Cool Test", {"Ok", "Cancel"})`
+Usage: `CreateMenuUI("Test", "Cool Test", {"Ok", "Cancel"}, {100, 200})`
 
 Notes: Requires a ButtonCallback function with the params of id (int) to be made within your lua file
 
 ### Create Menu UI List
-Params: string heading, string subheadding, string[] Button Names, string[] ItemNames, string SpriteIconName
+Params: string heading, string subheading, string[] Button Names, string[] ItemNames, string SpriteIconName, string ids(optional defaults to null, if null, then ids are equal to the order of the buttons. Used within callbacks)
 
 Creates a UI with a list and buttons
 
-Usage: `CreateMenuUI_List("Test", "Cool Test", {"Submit"}, {"Test", "Another Test"}, "corpus/Corpus_Sirus")`
+Usage: `CreateMenuUI_List("Test", "Cool Test", {"Submit"}, {"Test", "Another Test"}, "corpus/Corpus_Sirus", {100, 200})`
 
 Notes: Requires a ButtonCallback_List function with the params of id (int) and item (string) to be made within your lua file
 
@@ -210,7 +210,7 @@ Destroys an object
 Usage: `Destroy(Player)`
 
 ### SpawnMesh
-Params: string nameOfMesh(used within unity), float[] pos, string objPath(starts at the models folder), bool collision (optional, defaults to false), float[] color (optional, defaults to null)
+Params: string nameOfMesh(used within unity), float[] pos, string objPath(starts at the model's folder), bool collision (optional, defaults to false), float[] color (optional, defaults to null)
 
 Creates a mesh at the specified position
 
@@ -301,12 +301,12 @@ Disables the AI/character
 
 Usage: `DisableAI(Player)`
 
-Notes: This can be very buggy, don't use unless needed too
+Notes: This can be very buggy, don't use it unless needed too
 
 ### Overlap Sphere
 Params: float[] position, float radius
 
-Creates a collision sphere and returns the names of game objects inside of it.
+Creates a collision sphere and returns the game objects' names inside it.
 
 Return type: string[]
 ### Remove Colliders
@@ -315,3 +315,129 @@ Params: string object
 Removes all colliders from an object.
 
 Usage: `RemoveColliders(Player)`
+### Add Component
+Params: string gameObjectName, string componentName
+
+Adds a component to the specified object.
+
+Notes: Since this requires a namespace, only unity engine, and some other DLLs are supported. Cannot directly add components that use a class within Assembly-CSharp.dll
+
+Example: `AddComponent(Player, "UnityEngine.Light")`
+
+### Edit Component
+Params: string gameObjectName, string componentName, string variableName, object value.
+
+Edits a parameter of a component on the specified object.
+
+Example: `EditComponent(Player, "UnityEngine.Light", "intensity", 100)`
+
+### Remove Component
+Params: string gameObjectName, string componentName
+
+Removes a component from the specified object
+
+Example: `RemoveComponent(Player, "UnityEngine.Light')
+
+### Add Script to Object
+Params: string gameObjectName, string luaScriptName
+
+Attach a lua script to the specified object.
+
+Example: `AddScriptToObject(Player, "test.lua")`
+
+### Get All Objects of Type
+Params: string className
+
+Returns all objects that have a specified class.
+
+Return Type: string[] objects
+
+Notes: Works the same internally as AddComponent but it searches instead of adding, so it has the same drawbacks as AddComponent
+
+Example: `GetAllObjectsOfType("UnityEngine.Light")
+
+### Remove from Squad
+Params: string combatantGameObjectName
+
+Removes a combatant from its squad.
+
+`Example: `RemoveFromSquad(Player)`
+
+### Add to Squad
+Params: string squadName, string combatantGameObjectName
+
+Adds a combatant to a squad
+
+Example: `AddToSquad("Some_Squad", Player)`
+
+### Is Dead
+Params: string gameObjectName
+
+Returns if a combatant is dead
+
+Return type: bool dead
+
+Example: `Notice(IsDead(Player))`
+### Return Random Object
+Params: string type
+
+Returns a random character or weapon. Anything other types will result in an error. Does not return a gameObject name
+
+Notes: This outputs a list. To access a character, use `randomCharacter[1]`. For weapons, the category is `randomWeapon[1]` and the weapon name is `randomWeapon[2]`.
+
+Return Type: string[] Stat_Card
+
+Example: `local RandomWeaponCategory = ReturnRandomObject("weapon")[1]`
+
+Example 2: `local RandomWeaponName = ReturnRandomObject("weapon")[2]`
+
+### Spawn Character at Entrance
+Params: string characterName, bool attackMode
+
+Spawns a character at an entrance.
+
+Return Type: string characterGameObjectName
+
+Example: `SpawnCharacterAtEntrance("Zed", true)`
+
+### Spawn Squad at Entrance
+Params: string[] characters, bool attackMode
+
+Spawns a squad at an entrance.
+
+Return Type: string[] charactersGameObjectNames
+
+Example: `SpawnSquadAtEntrance({"Zed", "Zed", "Zed"}, true)`
+
+### Get Squad Name
+Params: string combatantGameObjectName
+
+Returns the squad name a combatant is in
+
+Return Type: string squadName
+
+Example: `Notice(GetSquadName(Player))`
+### Make Leader
+Params: string combatantGameObjectName
+
+Makes a combatant the leader of their squad.
+
+Example: `MakeLeader(Player)`
+
+### Exists
+Params: string objectName
+
+Checks if a gameObject exists
+
+Return Type: bool exists
+
+Example: `Notice(Exists("a probably nonexistent gameObject"))`
+
+### File Exists
+Params: string fileName, string path (optional, defaults to the persistent path)
+
+Checks if a file exists.
+
+Return Type: bool exists
+
+Example: `Notice(FileExists("test.txt"))`
