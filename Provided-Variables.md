@@ -36,7 +36,7 @@ Type: string[] playerRoster
 
 All combatants in the player's squad. They are gameObject names.
 
-### Scene Number
+### SceneNumber
 Type: int sceneNumber
 
 The build index of the current scene
