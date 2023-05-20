@@ -441,3 +441,12 @@ Checks if a file exists.
 Return Type: bool exists
 
 Example: `Notice(FileExists("test.txt"))`
+
+### Get Squad Roster
+Params: string rosterName
+
+Gets all gameObject names of everyone in a squad.
+
+Return Type: string[] roster
+
+Example: `GetSquadRoster(GetSquadName(Player))`
