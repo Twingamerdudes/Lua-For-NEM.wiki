@@ -31,11 +31,6 @@ Type: string gameObjectNames
 
 If the lua script is attached to an object, this will be the parent object's gameObject name.
 
-### PlayerRoster
-Type: string[] playerRoster
-
-All combatants in the player's squad. They are gameObject names.
-
 ### SceneNumber
 Type: int sceneNumber
 
