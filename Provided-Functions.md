@@ -450,3 +450,17 @@ Gets all gameObject names of everyone in a squad.
 Return Type: string[] roster
 
 Example: `GetSquadRoster(GetSquadName(Player))`
+
+### ToggleNGPlus
+Params: bool toggle
+
+Turns on and off NGPlus
+
+Example: `ToggleNGPlus(true)`
+
+### Provoke
+Params: string gameObjectName, int type (range from 0-2, 0 is unaware, 1 is hunting, and 2 is chasing)
+
+Provokes an NPC based on the type.
+
+Example: `Provoke(jebus, 2)`
