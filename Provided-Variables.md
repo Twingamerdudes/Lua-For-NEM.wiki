@@ -35,3 +35,8 @@ If the lua script is attached to an object, this will be the parent object's gam
 Type: int sceneNumber
 
 The build index of the current scene
+
+### NGScript
+Type: bool isNGScript
+
+If the script instance was launched from NG++
