@@ -1,4 +1,5 @@
 # NG++
+## Intro
 NG++ is a modification of NG+ that NEM provides. It adds new features like custom characters, triggers, and more. Here's how to use them.
 
 ## Transforms
