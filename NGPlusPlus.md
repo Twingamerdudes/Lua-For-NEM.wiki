@@ -207,7 +207,7 @@ How to trigger it:
 ```
 
 ## Interactive Callbacks
-If you want to do something when the player is finished interacting with an interactive, you can define the interactives linked object. luaScript is not supported.
+If you want to do something when the player is finished interacting with an interactive, you can define the interactives linked object.
 
 Example:
 ```json
