@@ -361,7 +361,7 @@ Params: string combatantGameObjectName
 
 Removes a combatant from its squad.
 
-`Example: `RemoveFromSquad(Player)`
+Example: `RemoveFromSquad(Player)`
 
 ### Add to Squad
 Params: string squadName, string combatantGameObjectName
