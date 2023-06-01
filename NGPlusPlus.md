@@ -205,7 +205,11 @@ How to trigger it:
       }
 ]
 ```
-
+Extra properties you can set for cutscenes:
+* Skippable (defaults to true)
+  - If the cutscene can be skipped
+* CanCancel (defaults to false)
+  - If the cutscene fucks up (like an actor was killed), then can it stop it?
 ## Interactive Callbacks
 If you want to do something when the player is finished interacting with an interactive, you can define the interactives linked object.
 
@@ -238,5 +242,43 @@ Example:
       }
 },
 ```
+## Custom Meshes
+Custom Meshes can also be used in NG++. To use them, create a new list in your room json called NewMeshes.
 
-Well, that's it for 1.0.4 p1, have fun!!!!!
+In there, you can put custom meshes. Custom meshes must have a name, position, rotation, scale, and model.
+
+Example:
+```json
+"NewMeshes":[
+      {
+        "name": "Cutscene Trigger",
+        "position":{
+          "x": -0.07,
+          "y": 28.34,
+          "z": -0.28
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 2.0,
+          "y": 2.0,
+          "z": 2.0
+        },
+        "model": "test",
+        "color":{
+          "r": 0.5,
+          "g": 0.0,
+          "b": 1.0,
+          "a": 1.0
+        }
+      }
+]
+```
+Extra properties of custom meshes:
+* Color (defaults to 1, 1, 1, 1)
+  - What is the color of the object
+* Collision (defaults to true)
+  - Does the mesh have collision
