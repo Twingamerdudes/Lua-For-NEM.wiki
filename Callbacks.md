@@ -67,3 +67,18 @@ function Callback(ctype, args)
     end
 end
 ```
+
+### Custom Menu arg
+This is called when a button is clicked from a custom menu. The name of the callback is the name of the button that was clicked.
+
+```lua
+function Start()
+    AddMenu("My Menu")
+    AddElement("My Menu", "My Button", "button")
+end
+function Callback(ctype, args)
+    if ctype == "My Button" then
+        Notice("Button has been clicked")
+    end
+end
+```
