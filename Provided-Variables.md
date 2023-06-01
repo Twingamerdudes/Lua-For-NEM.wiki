@@ -40,3 +40,16 @@ The build index of the current scene
 Type: bool isNGScript
 
 If the script instance was launched from NG++
+
+### position
+Type: float[] position
+
+The position of the script in the scene.
+### rotation
+Type: float[] rotation
+
+The rotation of the script in the scene.
+### scale
+Type: float[] scale
+
+The scale of the script in the scene.
