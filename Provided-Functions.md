@@ -125,7 +125,7 @@ Usage: `PlayCutscene("test.json")`
 
 Notes: If using callbacks, you must have a CutsceneCallback function with the params of id (int) in your lua code.
 ### Spawn Character
-Params: string name, float[] position, startInAttackMode (optional, defaults to false)
+Params: string name, float[] position, startInAttackMode (optional, defaults to false), Faction faction (optional, defaults to none)
 
 Spawns a character at the specified position and returns its gameObject name.
 
@@ -133,7 +133,7 @@ Usage: `SpawnCharacter("Dr. Christoff", {0, 0, 0})`
 
 Return type: string
 ### Spawn Squad
-Params: string[] names, float[] position, startInAttackMode (optional, defaults to false)
+Params: string[] names, float[] position, startInAttackMode (optional, defaults to false), Faction faction (optional, defaults to none)
 
 Spawns a squad of characters at the specified position and returns all members' gameObject names.
 
@@ -392,22 +392,22 @@ Example: `local RandomWeaponCategory = ReturnRandomObject("weapon")[1]`
 Example 2: `local RandomWeaponName = ReturnRandomObject("weapon")[2]`
 
 ### Spawn Character at Entrance
-Params: string characterName, bool attackMode
+Params: string characterName, bool attackMode (optional, defaults to false), Faction faction (optional, defaults to None)
 
 Spawns a character at an entrance.
 
 Return Type: string characterGameObjectName
 
-Example: `SpawnCharacterAtEntrance("Zed", true)`
+Example: `SpawnCharacterAtEntrance("Zed")`
 
 ### Spawn Squad at Entrance
-Params: string[] characters, bool attackMode
+Params: string[] characters, bool attackMode (optional, defaults to false), Faction faction (optional, defaults to None)
 
 Spawns a squad at an entrance.
 
 Return Type: string[] charactersGameObjectNames
 
-Example: `SpawnSquadAtEntrance({"Zed", "Zed", "Zed"}, true)`
+Example: `SpawnSquadAtEntrance({"Zed", "Zed", "Zed"})`
 
 ### Get Squad Name
 Params: string combatantGameObjectName
@@ -459,8 +459,121 @@ Turns on and off NGPlus
 Example: `ToggleNGPlus(true)`
 
 ### Provoke
-Params: string gameObjectName, int type (range from 0-2, 0 is unaware, 1 is hunting, and 2 is chasing)
+Params: string gameObjectName, AI_Wakeup.AlertStatus alertStatus
 
 Provokes an NPC based on the type.
 
-Example: `Provoke(jebus, 2)`
+Example: `Provoke(jebus, AlertStatus.Combat)`
+### Play Custom Audio
+Params: string fileName (audio name), bool loop (optional, defaults to false), float volume (optional, defaults to 0.5, goes from a range of 0-1)
+
+Plays the specified audio with the specified volume.
+
+Example: `PlayCustomAudio("chicken.wav", true)`
+### Destroy Audio Sources
+**Important: this is very buggy and tracks for non-FMOD audio sources.**
+Params: none
+
+Destroys all audio sources.
+
+Example: `DestroyAudioSources()`
+### Get Scene Variable
+Params: string name
+
+Return type: object
+
+Gets a scene variable
+
+Example: `local value = GetSceneVariable("My Variable")`
+
+### Set Scene Variable
+Params: string name, object value
+
+Sets a scene variable.
+
+Example: `SetSceneVariable("My Variable", "my value")`
+### Get Global Variable
+Params: string name
+
+Return type: object
+
+Gets a global variable
+
+Example: `local value = GetGlobalVariable("My Variable")`
+
+### Set Global Variable
+Params: string name, object value
+
+Sets a global variable.
+
+Example: `SetGlobalVariable("My Variable", "my value")`
+
+### Toggle Object
+Params: string object, bool toggle
+
+Toggles a Toggle_Object on or off
+
+Example: `ToggleObject("Toggle [Bars]", false)`
+### Open Entrance
+Params: string entrance, float timeOpen (optional, defaults to 1)
+
+Opens a door for the specified time
+
+Example: `OpenEntrance("door r3 / r4", 5)`
+### Close Entrance
+Params: string entrance
+
+Closes an entrance
+
+Example: `CloseEntrance("door r3 / r4")`
+
+### Disable Lock
+Params: string entrance
+
+Disables the lock mechanism on an entrance
+
+Example: `DisableLock("door r3 / r4")`
+### Debug
+Params: string message
+
+Just a simple Debug.Log, can be viewed from Player.Log
+
+Example: `Debug("Hello World!")`
+### Set Faction
+Params: string combatant, Faction faction
+
+Set's a combatant's faction.
+
+Example: `SetFaction(Player, Faction.AAHW)`
+### Get Faction
+Params: string Combatant
+
+Return Type: Faction faction
+
+Get's a combatant's faction
+
+Example: `local faction = GetFaction(Player)`
+### Add Menu
+Params: string name
+
+Adds a menu to the F Menu
+
+Example: `AddMenu("My Menu")`
+### Remove Menu
+Params: string name
+
+Deletes a menu
+
+Example: `RemoveMenu("My Menu")`
+### Add Element
+Params: string menu, string name, string type (can only be a button for now)
+
+Creates an element on a custom menu
+
+Example: `AddElement("My Menu", "My Button", "button")`
+### Change Scene
+Params: int sceneIndex
+
+Takes the player to a scene
+
+Example: `ChangeScene(0)`
