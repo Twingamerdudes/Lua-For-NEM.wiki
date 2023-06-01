@@ -26,7 +26,7 @@ Changing these values will now shift the object transform
 ## New Characters
 Adding characters to the map is pretty straightforward.
 
-Inside of your room JSON code, create a new array called NewCharacters.
+Inside your room JSON code, create a new array called NewCharacters.
 
 Inside the NewCharacters array create a new object and just paste some default character values.
 
