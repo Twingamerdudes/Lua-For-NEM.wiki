@@ -383,7 +383,7 @@ Params: string type
 
 Returns a random character or weapon. Anything other types will result in an error. Does not return a gameObject name
 
-Notes: This outputs a list. To access a character, use `randomCharacter[1]`. For weapons, the category is `randomWeapon[1]` and the weapon name is `randomWeapon[2]`.
+Notes: This outputs a list. To access a character, use `(variable)[1]`. For weapons, the category is `(variable)[1]` and the weapon name is `(variable)[2]`.
 
 Return Type: string[] Stat_Card
 
