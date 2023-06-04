@@ -1,3 +1,4 @@
+![LuaForNEM](https://user-images.githubusercontent.com/81382687/233855360-e894efbb-b39e-4e24-b7bb-0fcdef48f058.png)
 # Object properties
 ## Intro
 Object properties are things about an object you can set or get using the ChangeProperty and GetProperty functions.
