@@ -1,3 +1,4 @@
+![LuaForNEM](https://user-images.githubusercontent.com/81382687/233855360-e894efbb-b39e-4e24-b7bb-0fcdef48f058.png)
 # NG++
 ## Intro
 NG++ is a modification of NG+ that NEM provides. It adds new features like custom characters, triggers, and more. Here's how to use them.
