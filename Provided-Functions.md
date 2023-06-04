@@ -577,3 +577,33 @@ Params: int sceneIndex
 Takes the player to a scene
 
 Example: `ChangeScene(0)`
+### Make Squad
+Params: string name, string leaderGameObjectName, Factions faction
+
+Creates a squad with a name and a leader with the specified faction.
+
+Example: `MakeSquad("My Squad", Player, Factions.Player)`
+### Add Serial
+Params: string gameObjectName, string serial
+
+Assigns a serial string to a World Object to be used in Cutscenes.
+
+Example: `AddSerial(Player, "Player")`
+### Serial Exists
+Params: string serial
+
+Checks if a serial string exists
+
+Example: `local exists = SerialExists("Player")`
+### Remove Serial
+Params: string gameObjectName, string serial
+
+Removes a serial string.
+
+Example: `RemoveSerial(Player, "Player")`
+### Return Full Name
+Params: string gameObjectName
+
+Returns the full stat_card name of an object
+
+Example: `local name = ReturnFullName(Player)`
