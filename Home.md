@@ -23,3 +23,5 @@ function Update()
 end
 ```
 Make sure to read the [wiki](https://github.com/Twingamerdudes/Lua-For-NEM/wiki) to learn more about Lua for NEM.
+
+P.S. Function parameters go in order. If there are two or more optional parameters and you want to use the second one, you must also put in a value for the first optional parameter.
