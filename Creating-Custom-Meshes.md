@@ -14,7 +14,7 @@ Example:
 SpawnMesh("test object", GetProperty(Player, "position"), "test", false, {255, 0, 0})
 ```
 
-SpawnMesh takes in the gameObject name (what it will be called inside of unity), the position, the path to the mesh with name (no extension, path auto starts in the models folder), whether it has collisions (you do not have to do this if you don't need color within your mesh), and the RGB color value.
+SpawnMesh takes in the gameObject name (what it will be called inside of unity), the position, the path to the mesh with name (no extension, path auto starts in the models folder), whether it has collisions, and the RGB color value.
 
 ## Limitations
 While this is cool, there are limitations, like you can't have textures. Because of madness combat's special shader code, it is a pain in the ass to make textures (if you've made custom character textures before). It is also a pain to code it in. So you can only color it with an RGB Color value.
