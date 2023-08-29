@@ -4,7 +4,7 @@ Custom meshes are something that the community has wanted for a bit, and so in 1
 ## Creating the mesh
 Literally, just use [Blender](https://www.blender.org/), that's it.
 ## Importing the mesh
-To use your mesh in the game, export it as an obj, and put the .mtl and .obj files in your models folder.
+To use your mesh in the game, export it as an obj, and put the .mtl and .obj files in your models folder. Make sure any textures for the model go into the models folder.
 
 Once you have put the mesh within the folder, you can now use the SpawnMesh function to spawn it.
 Example:
