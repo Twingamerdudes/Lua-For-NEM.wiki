@@ -218,7 +218,6 @@ Usage: `SpawnMesh("test mesh", GetProperty(Player, "position"), "test")`
 
 Usage 2: `SpawnMesh("test mesh", GetProperty(Player, "position"), "test", true, {255, 0, 0})`
 
-Notes: Models must be made with [FreeCAD](https://github.com/FreeCAD/FreeCAD/releases/tag/0.20.2) or else they will be displayed wrong (I don't know why)
 ### Get Mouse Button Down
 Params: int type (must be a range from 0 to 2, uses unity mappings)
 
