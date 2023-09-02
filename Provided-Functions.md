@@ -321,28 +321,28 @@ Adds a component to the specified object.
 
 Notes: Since this requires a namespace, only unity engine, and some other DLLs are supported. Cannot directly add components that use a class within Assembly-CSharp.dll
 
-Example: `AddComponent(Player, "UnityEngine.Light")`
+Usage: `AddComponent(Player, "UnityEngine.Light")`
 
 ### Edit Component
 Params: string gameObjectName, string componentName, string variableName, object value.
 
 Edits a parameter of a component on the specified object.
 
-Example: `EditComponent(Player, "UnityEngine.Light", "intensity", 100)`
+Usage: `EditComponent(Player, "UnityEngine.Light", "intensity", 100)`
 
 ### Remove Component
 Params: string gameObjectName, string componentName
 
 Removes a component from the specified object
 
-Example: `RemoveComponent(Player, "UnityEngine.Light')
+Usage: `RemoveComponent(Player, "UnityEngine.Light')
 
 ### Add Script to Object
 Params: string gameObjectName, string luaScriptName
 
 Attach a lua script to the specified object.
 
-Example: `AddScriptToObject(Player, "test.lua")`
+Usage: `AddScriptToObject(Player, "test.lua")`
 
 ### Get All Objects of Type
 Params: string className
@@ -353,21 +353,21 @@ Return Type: string[] objects
 
 Notes: Works the same internally as AddComponent but it searches instead of adding, so it has the same drawbacks as AddComponent
 
-Example: `GetAllObjectsOfType("UnityEngine.Light")
+Usage: `GetAllObjectsOfType("UnityEngine.Light")
 
 ### Remove from Squad
 Params: string combatantGameObjectName
 
 Removes a combatant from its squad.
 
-Example: `RemoveFromSquad(Player)`
+Usage: `RemoveFromSquad(Player)`
 
 ### Add to Squad
 Params: string squadName, string combatantGameObjectName
 
 Adds a combatant to a squad
 
-Example: `AddToSquad("Some_Squad", Player)`
+Usage: `AddToSquad("Some_Squad", Player)`
 
 ### Is Dead
 Params: string gameObjectName
@@ -376,7 +376,7 @@ Returns if a combatant is dead
 
 Return type: bool dead
 
-Example: `Notice(IsDead(Player))`
+Usage: `Notice(IsDead(Player))`
 ### Return Random Object
 Params: string type
 
@@ -386,9 +386,9 @@ Notes: This outputs a list. To access a character, use `(variable)[1]`. For weap
 
 Return Type: string[] Stat_Card
 
-Example: `local RandomWeaponCategory = ReturnRandomObject("weapon")[1]`
+Usage: `local RandomWeaponCategory = ReturnRandomObject("weapon")[1]`
 
-Example 2: `local RandomWeaponName = ReturnRandomObject("weapon")[2]`
+Usage 2: `local RandomWeaponName = ReturnRandomObject("weapon")[2]`
 
 ### Spawn Character at Entrance
 Params: string characterName, bool attackMode (optional, defaults to false), Faction faction (optional, defaults to None)
@@ -397,7 +397,7 @@ Spawns a character at an entrance.
 
 Return Type: string characterGameObjectName
 
-Example: `SpawnCharacterAtEntrance("Zed")`
+Usage: `SpawnCharacterAtEntrance("Zed")`
 
 ### Spawn Squad at Entrance
 Params: string[] characters, bool attackMode (optional, defaults to false), Faction faction (optional, defaults to None)
@@ -406,7 +406,7 @@ Spawns a squad at an entrance.
 
 Return Type: string[] charactersGameObjectNames
 
-Example: `SpawnSquadAtEntrance({"Zed", "Zed", "Zed"})`
+Usage: `SpawnSquadAtEntrance({"Zed", "Zed", "Zed"})`
 
 ### Get Squad Name
 Params: string combatantGameObjectName
@@ -415,13 +415,13 @@ Returns the squad name a combatant is in
 
 Return Type: string squadName
 
-Example: `Notice(GetSquadName(Player))`
+Usage: `Notice(GetSquadName(Player))`
 ### Make Leader
 Params: string combatantGameObjectName
 
 Makes a combatant the leader of their squad.
 
-Example: `MakeLeader(Player)`
+Usage: `MakeLeader(Player)`
 
 ### Exists
 Params: string objectName
@@ -430,7 +430,7 @@ Checks if a gameObject exists
 
 Return Type: bool exists
 
-Example: `Notice(Exists("a probably nonexistent gameObject"))`
+Usage: `Notice(Exists("a probably nonexistent gameObject"))`
 
 ### File Exists
 Params: string fileName, string path (optional, defaults to the persistent path)
@@ -439,7 +439,7 @@ Checks if a file exists.
 
 Return Type: bool exists
 
-Example: `Notice(FileExists("test.txt"))`
+Usage: `Notice(FileExists("test.txt"))`
 
 ### Get Squad Roster
 Params: string rosterName
@@ -448,34 +448,34 @@ Gets all gameObject names of everyone in a squad.
 
 Return Type: string[] roster
 
-Example: `GetSquadRoster(GetSquadName(Player))`
+Usage: `GetSquadRoster(GetSquadName(Player))`
 
 ### ToggleNGPlus
 Params: bool toggle
 
 Turns on and off NGPlus
 
-Example: `ToggleNGPlus(true)`
+Usage: `ToggleNGPlus(true)`
 
 ### Provoke
 Params: string gameObjectName, AI_Wakeup.AlertStatus alertStatus
 
 Provokes an NPC based on the type.
 
-Example: `Provoke(jebus, AlertStatus.Combat)`
+Usage: `Provoke(jebus, AlertStatus.Combat)`
 ### Play Custom Audio
 Params: string fileName (audio name), bool loop (optional, defaults to false), float volume (optional, defaults to 0.5, goes from a range of 0-1)
 
 Plays the specified audio with the specified volume.
 
-Example: `PlayCustomAudio("chicken.wav", true)`
+Usage: `PlayCustomAudio("chicken.wav", true)`
 ### Destroy Audio Sources
 **Important: this is very buggy and tracks for non-FMOD audio sources.**
 Params: none
 
 Destroys all audio sources.
 
-Example: `DestroyAudioSources()`
+Usage: `DestroyAudioSources()`
 ### Get Scene Variable
 Params: string name
 
@@ -483,14 +483,14 @@ Return type: object
 
 Gets a scene variable
 
-Example: `local value = GetSceneVariable("My Variable")`
+Usage: `local value = GetSceneVariable("My Variable")`
 
 ### Set Scene Variable
 Params: string name, object value
 
 Sets a scene variable.
 
-Example: `SetSceneVariable("My Variable", "my value")`
+Usage: `SetSceneVariable("My Variable", "my value")`
 ### Get Global Variable
 Params: string name
 
@@ -498,52 +498,52 @@ Return type: object
 
 Gets a global variable
 
-Example: `local value = GetGlobalVariable("My Variable")`
+Usage: `local value = GetGlobalVariable("My Variable")`
 
 ### Set Global Variable
 Params: string name, object value
 
 Sets a global variable.
 
-Example: `SetGlobalVariable("My Variable", "my value")`
+Usage: `SetGlobalVariable("My Variable", "my value")`
 
 ### Toggle Object
 Params: string object, bool toggle
 
 Toggles a Toggle_Object on or off
 
-Example: `ToggleObject("Toggle [Bars]", false)`
+Usage: `ToggleObject("Toggle [Bars]", false)`
 ### Open Entrance
 Params: string entrance, float timeOpen (optional, defaults to 1)
 
 Opens a door for the specified time
 
-Example: `OpenEntrance("door r3 / r4", 5)`
+Usage: `OpenEntrance("door r3 / r4", 5)`
 ### Close Entrance
 Params: string entrance
 
 Closes an entrance
 
-Example: `CloseEntrance("door r3 / r4")`
+Usage: `CloseEntrance("door r3 / r4")`
 
 ### Disable Lock
 Params: string entrance
 
 Disables the lock mechanism on an entrance
 
-Example: `DisableLock("door r3 / r4")`
+Usage: `DisableLock("door r3 / r4")`
 ### Debug
 Params: string message
 
 Just a simple Debug.Log, can be viewed from Player.Log
 
-Example: `Debug("Hello World!")`
+Usage: `Debug("Hello World!")`
 ### Set Faction
 Params: string combatant, Faction faction
 
 Set's a combatant's faction.
 
-Example: `SetFaction(Player, Faction.AAHW)`
+Usage: `SetFaction(Player, Faction.AAHW)`
 ### Get Faction
 Params: string Combatant
 
@@ -551,58 +551,131 @@ Return Type: Faction faction
 
 Get's a combatant's faction
 
-Example: `local faction = GetFaction(Player)`
+Usage: `local faction = GetFaction(Player)`
 ### Add Menu
 Params: string name
 
 Adds a menu to the F Menu
 
-Example: `AddMenu("My Menu")`
+Usage: `AddMenu("My Menu")`
 ### Remove Menu
 Params: string name
 
 Deletes a menu
 
-Example: `RemoveMenu("My Menu")`
+Usage: `RemoveMenu("My Menu")`
 ### Add Element
 Params: string menu, string name, string type (can only be a button for now)
 
 Creates an element on a custom menu
 
-Example: `AddElement("My Menu", "My Button", "button")`
+Usage: `AddElement("My Menu", "My Button", "button")`
 ### Change Scene
 Params: int sceneIndex
 
 Takes the player to a scene
 
-Example: `ChangeScene(0)`
+Usage: `ChangeScene(0)`
 ### Make Squad
 Params: string name, string leaderGameObjectName, Factions faction
 
 Creates a squad with a name and a leader with the specified faction.
 
-Example: `MakeSquad("My Squad", Player, Factions.Player)`
+Usage: `MakeSquad("My Squad", Player, Factions.Player)`
 ### Add Serial
 Params: string gameObjectName, string serial
 
 Assigns a serial string to a World Object to be used in Cutscenes.
 
-Example: `AddSerial(Player, "Player")`
+Usage: `AddSerial(Player, "Player")`
 ### Serial Exists
 Params: string serial
 
 Checks if a serial string exists
 
-Example: `local exists = SerialExists("Player")`
+Usage: `local exists = SerialExists("Player")`
 ### Remove Serial
 Params: string gameObjectName, string serial
 
 Removes a serial string.
 
-Example: `RemoveSerial(Player, "Player")`
+Usage: `RemoveSerial(Player, "Player")`
 ### Return Full Name
 Params: string gameObjectName
 
 Returns the full stat_card name of an object
 
-Example: `local name = ReturnFullName(Player)`
+Usage: `local name = ReturnFullName(Player)`
+
+Return Type: string
+### Raycast
+Params: float[] position, float maxDistance, int direction (optional defaults to 0), string layerMask (optional, defaults everything)
+
+Sends a raycast based on the direction, distance, and position, then returns the object it hit. Direction goes from 0-5. 0 is forward, 1 is right, 2 is down, 3 is backward, 4 is left, and 5 is up. layerMask tells the raycast what layer of objects should it hit.
+
+Usage: `local object = Raycast(Player, 1/0, 0)`
+
+Return type: string
+### Raycast Raw
+Params: float[] position, float maxDistance, float[] direction (optional, defaults to 0, 0, 0), string layerMask (optional defaults to everything).
+
+Same as the normal raycast function but the direction is a float[] (Vector3 when lua is being run by the interpreter).
+
+Usage: `local object = Raycast(Player, 1/0, 0, {20, 0, 50})`
+
+Return type: string
+### Get Direction
+Params: string object
+
+Returns the direction the object is looking at
+
+Usage: `local direction = GetDirection(Player)`
+
+Return Type: float[]
+### Play Emote
+Params: string combatantName, int emote, float[] direction (optional, defaults to 0, 0, 0)
+
+Makes a combatant play an emote. Emote is 0-4, where 0 is angry, 1 is combat, 2 is hunt, 3 is surprise, and 4 is idle. Direction is where the combatant will look at while doing the emote.
+
+Usage: `PlayEmote(Player, 0)`
+### GetChildren
+Params: string parent
+
+Gets the children objects of a parent
+
+Usage: `local children = GetChildren(Player)`
+
+Return type: string[]
+### Give Behavior
+Params: string combatantName, BehaviorList behavior
+
+Gives a combatant a behavior
+
+Usage: `GiveBehavior(Player, BehaviorList.Coward)`
+### Remove Behavior
+Params: string combatantName, BehaviorList behavior
+
+Removes a combatant's behavior
+
+Usage: `RemoveBehavior(Player, BehaviorList.Coward)`
+### Has Behavior
+Params: string combatantName, BehaviorList behavior
+
+Returns if a combatant has a behavior
+
+Usage:
+```lua
+if HasBehavior(Player, BehaviorList.Coward) then
+   Notice("The player is a coward")
+end
+```
+
+Return Type: bool
+### Get All Behaviors
+Params: string combatantName
+
+Returns all of the behaviors a combatant has
+
+Usage: `local behaviors = GetAllBehaviors(Player)`
+
+Return Type: string[]
