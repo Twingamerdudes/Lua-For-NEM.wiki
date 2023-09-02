@@ -14,5 +14,16 @@ SpawnMesh("test object", GetProperty(Player, "position"), "test", false, {255, 0
 
 SpawnMesh takes in the gameObject name (what it will be called inside of unity), the position, the path to the mesh with name (no extension, path auto starts in the model's folder), whether it has collisions, and the RGB color value.
 
-## Limitations
-While this is cool, there are limitations, like you can't have textures. Because of madness combat's special shader code, it is a pain in the ass to make textures (if you've made custom character textures before). It is also a pain to code it in. So you can only color it with an RGB Color value.
+## Weapon Models
+To add a custom model to your weapon, goto your weapon json, and a model attribute. The same rules for the path are applied here as in AddMesh
+
+Example:
+```json
+{
+  "FullName": "PermaBan Hammer",
+  "ShortName": "PermaBan Hammer",
+  "Description": "The true power of the ban hammer has been unleashed.",
+  "myRef": "M_Breacher",
+  "model": "Monkey"
+}
+```
